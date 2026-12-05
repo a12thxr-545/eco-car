@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", "Noto Sans Thai", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #faf9f6;
+    color: #141615;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.studio-surface {
+  background: radial-gradient(circle at 50% 45%, #f7f6f2 0%, #efede8 100%);
+}
