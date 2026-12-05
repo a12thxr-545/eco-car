@@ -1,0 +1,114 @@
+{
+  "info": {
+    "_postman_id": "8fd9b79a-ecocar-api-collection",
+    "name": "Ecocar API",
+    "description": "Local API requests for the Ecocar app. Start the app with `npm run dev` before sending requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "bookingCode",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Meta (branches and add-ons)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/meta"
+      }
+    },
+    {
+      "name": "Vehicles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vehicles"
+      }
+    },
+    {
+      "name": "Bookings (all)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "Create booking (test data)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  const data = pm.response.json();",
+              "  if (data.booking && data.booking.booking_code) {",
+              "    pm.collectionVariables.set('bookingCode', data.booking.booking_code);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicle_id\": 1,\n  \"pickup_branch\": \"thonglor\",\n  \"return_branch\": \"thonglor\",\n  \"pickup_at\": \"2027-01-10T10:00:00.000Z\",\n  \"return_at\": \"2027-01-12T10:00:00.000Z\",\n  \"customer_name\": \"Postman Test\",\n  \"customer_phone\": \"0812345678\",\n  \"customer_email\": \"postman-test@example.com\",\n  \"id_type\": \"passport\",\n  \"id_number\": \"AB1234567\",\n  \"driver_license_no\": \"DL123456\",\n  \"driver_license_expiry\": \"2028-12-31\",\n  \"pdpa_consent\": true,\n  \"addons\": [],\n  \"emergency_contact_name\": \"Emergency Test\",\n  \"emergency_contact_phone\": \"0891234567\",\n  \"notes\": \"Test booking created via Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "Lookup booking by saved code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings/lookup?code={{bookingCode}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "lookup"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{bookingCode}}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
